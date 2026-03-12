@@ -1,6 +1,7 @@
 <?php
      namespace Projeto\model;//Determinando o local do arquivo Pessoa
-
+     require_once('Endereco.php');
+     use Projeto\model\Endereco;
      class Pessoa{
          //public - Todo mundo visualiza
          //protected - Familia Visualiza (herança)
@@ -10,31 +11,23 @@
          private string $nome;
          private float $cpf;
          private string $telefone;
-         private string $endereco;
-         private boolean $status;//true or false
+         private Endereco $endereco;
+         private bool $status;//true or false
 
-         //Primeiro método de qulquer classe
-           public function __contruct(){
-               $this->codigo   = 0;///Instanciando
-               $this->nome     = '';
-               $this->cpf      = 0;
-               $this->telefone = "";
-               $this->endereco = "";
-               $this->status   =true;
-           }//fim do método construtor
 
-           public function __contruct(int $codigo,
+           public function __construct(int $codigo,
                                       string $nome, 
-                                      float $cpf, 
-                                      string $endereco, 
-                                      boolean $status)
+                                      float $cpf,  
+                                      string $telefone,
+                                      Endereco $endereco, 
+                                      bool $status)
      {
          $this-> codigo    = $codigo;
          $this->nome       = $nome;
-        $this->cpf         = $cpf;
-        $this->telefone    = $telefone;
-        $this->endereco    = $endereco
-        $this->status      = $status;
+         $this->cpf         = $cpf;
+         $this->telefone    = $telefone;
+         $this->endereco    = $endereco;
+         $this->status      = $status;
      }//fim do construtor com parâmetros
      
     //Método Get e Set
@@ -50,11 +43,11 @@
 
         public function imprimir():string
     {
-        return "<br>Código: ",$this->codigo.
+        return "<br>Código: ".$this->codigo.
                "<br>Nome: ".$this->nome.
                "<br>Cpf: ".$this->cpf.
                "<br>Telefone: ".$this->telefone.
-              "<br>Endereco: ".$this->endereco.
+              "<br>Endereco: ".$this->endereco->imprimir().
               "<br>Status: ".$this->status;
     }//fim do método
 

@@ -1,9 +1,10 @@
 <?php
      namespace Projeto\view;
      require_once("../model/Pessoa.php");//Chamando o arquivo
+     require_once('../model/Endereco.php');
      use Projeto\model\Pessoa;//Chamando a classe que está no arquivo pessoa.php
+     use Projeto\model\Endereco;
     //Instanciar uma variável da classe pessoa 
-     $pessoa =
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,26 +27,34 @@
     <input type="number" name="cpf" id="cpf"/>
     <br>
     <label>Telefone: </label>
-    <input type="text" name="telefone" id="telefome"/>
-    <br>
-    <label>Endereço: </label>
-    <input type="number" name="endereço" id="endereço"/>
+    <input type="text" name="telefone" id="telefone"/>
     <br>
     <label>Status: </label>
     <input type="text" name="status" id="status"/>
     <br>
 
+   
     <button type="submit">Cadastrar
         <?php
             try{
               $codigo   = $_POST['codigo'];
               $nome     = $_POST['nome'];
               $cpf      = $_POST['cpf'];
-              $telefome = $_POST['telefome'];
-              $endereco = $_POST['endereco'];
+              $telefone = $_POST['telefone'];
               $status   = $_POST['status'];
               //Instaciar a variável pessoa com dados
-              $pessoa = new Pessoa($codigo, $nome, $cpf, $telefone, $endereco, $status)
+              $endereco = new Endereco('1', 
+                                        "Rua jiparana",
+                                          "234",
+                                          "Casa 02", 
+                                          '03456780',
+                                          "itaquera",
+                                          "Sao paulo",
+                                          "sao paulo",
+                                          "Brasil");
+              
+              $pessoa = new Pessoa($codigo, $nome, $cpf, $telefone, $endereco, $status);
+
             }catch(Except $erro){
                echo "Algo deu errado!!! <br><br> $erro";
             }
